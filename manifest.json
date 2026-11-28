@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "CVCorpHub",
+  "description": "Automatically sync accepted CVCorp solutions to GitHub.",
+  "version": "1.0.0",
+
+  "permissions": [
+    "storage"
+  ],
+
+  "host_permissions": [
+    "https://portal.cvcorp.in/*",
+    "https://api.github.com/*"
+  ],
+
+  "content_scripts": [
+    {
+      "matches": [
+        "https://portal.cvcorp.in/*"
+      ],
+      "js": [
+        "content.js"
+      ]
+    }
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "assets/image.png",
+      "32": "assets/image.png",
+      "48": "assets/image.png",
+      "128": "assets/image.png"
+    }
+  },
+
+  "icons": {
+    "16": "assets/image.png",
+    "32": "assets/image.png",
+    "48": "assets/image.png",
+    "128": "assets/image.png"
+  }
+}

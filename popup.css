@@ -1,0 +1,244 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    width: 360px;
+    min-height: 100px;
+    margin: 0;
+    padding: 12px;
+    background: #0b0b0d;
+    color: #f4f4f5;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.popup-shell {
+    width: 100%;
+    padding: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    background: linear-gradient(180deg, #17171a, #101012);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+.popup-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.brand-icon {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 auto;
+    border-radius: 13px;
+    object-fit: cover;
+}
+
+h1 {
+    margin: 0;
+    color: #fafafa;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.popup-header p,
+.form-note,
+.dashboard-subtitle {
+    margin: 5px 0 0;
+    color: #a1a1aa;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.settings-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.settings-form label {
+    margin-bottom: 6px;
+    color: #d4d4d8;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.settings-form input {
+    width: 100%;
+    margin-bottom: 14px;
+    padding: 11px 12px;
+    border: 1px solid #34343a;
+    border-radius: 10px;
+    background: #1b1b1f;
+    color: #f4f4f5;
+    font: inherit;
+    font-size: 13px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.settings-form input::placeholder {
+    color: #71717a;
+}
+
+.settings-form input:focus-visible {
+    outline: none;
+    border-color: #f04452;
+    box-shadow: 0 0 0 3px rgba(240, 68, 82, 0.2);
+}
+
+button {
+    min-height: 40px;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #e83243, #ff5363);
+    color: #fff;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 7px 18px rgba(232, 50, 67, 0.28);
+}
+
+button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+.secondary-button {
+    width: 100%;
+    margin-top: 10px;
+    border: 1px solid #35353b;
+    background: #1b1b1f;
+    color: #f4f4f5;
+}
+
+.secondary-button:hover:not(:disabled) {
+    background: #27272c;
+    box-shadow: none;
+}
+
+.form-note {
+    margin-top: 12px;
+    text-align: center;
+}
+
+.status-message {
+    min-height: 0;
+    margin: 0;
+    color: #a1a1aa;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.status-message:not(:empty) {
+    margin-top: 10px;
+}
+
+.error-message {
+    color: #fda4af !important;
+}
+
+.dashboard-subtitle {
+    margin-bottom: 0;
+}
+
+.dashboard-details {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.detail-row,
+.stat-card {
+    border: 1px solid #29292e;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.detail-row {
+    padding: 11px 12px;
+}
+
+.detail-label,
+.stat-label {
+    display: block;
+    color: #a1a1aa;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+}
+
+.detail-label {
+    margin-bottom: 5px;
+}
+
+.detail-value {
+    min-width: 0;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.repo-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.repo-open {
+    width: 32px;
+    min-height: 32px;
+    flex: 0 0 auto;
+    padding: 4px;
+    border: 1px solid #393940;
+    background: #222226;
+    font-size: 16px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.stat-card {
+    padding: 11px;
+    text-align: center;
+}
+
+.stat-number {
+    margin-bottom: 4px;
+    color: #fff;
+    font-size: 20px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+    font-size: 9px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}

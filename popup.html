@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CVCorpHub</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <main class="popup-shell">
+        <header class="popup-header">
+            <img src="assets/image.png" alt="" class="brand-icon">
+            <div>
+                <h1>CVCorpHub</h1>
+                <p>Your coding progress is secured</p>
+            </div>
+        </header>
+
+        <form class="settings-form" autocomplete="off">
+            <label for="username">GitHub username</label>
+            <input id="username" name="username" type="text" placeholder="e.g. octocat" autocomplete="username" required>
+
+            <label for="repo">Repository name</label>
+            <input id="repo" name="repo" type="text" placeholder="e.g. coding-solutions" required>
+
+            <label for="token">GitHub personal access token</label>
+            <input id="token" name="token" type="password" placeholder="Enter your token" autocomplete="current-password" required>
+
+            <button id="saveBtn" type="submit">Save configuration</button>
+            <p class="form-note">Your GitHub token is stored in this browser's extension storage.</p>
+            <p class="status-message" role="status" aria-live="polite"></p>
+        </form>
+    </main>
+
+    <script src="popup.js"></script>
+</body>
+</html>
