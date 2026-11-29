@@ -2,27 +2,16 @@ console.log("CVCorpHub Loaded 🚀");
 
 function getCode() {
 
-    try {
-
-        const models =
-            window.monaco?.editor?.getModels();
-
-        if (
-            models &&
-            models.length > 0
-        ) {
-
-            return models[0].getValue();
-
-        }
-
-    } catch (error) {
-
-        console.error(
-            "Monaco extraction failed:",
-            error
+    const editor =
+        document.querySelector(
+            ".view-lines"
         );
 
+    if (
+        editor &&
+        editor.innerText.trim()
+    ) {
+        return editor.innerText;
     }
 
     return "Code Not Found";
@@ -328,13 +317,20 @@ if (
         const title = getTitle();
         const code = getCode();
 
-        if (!code) {
-            showSyncCard(title, {
-                ok: false,
-                error: "Could not read the solution from the code editor."
-            });
-            return;
-        }
+        if (
+    !code ||
+    code === "Code Not Found"
+) {
+
+    showSyncCard(title, {
+        ok: false,
+        error:
+            "Could not read code from editor."
+    });
+
+    return;
+
+}
 
         chrome.runtime.sendMessage({
     action: "upload",

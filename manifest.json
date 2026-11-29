@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "CVCorpHub",
   "description": "Automatically sync accepted CVCorp solutions to GitHub.",
-  "version": "1.0.0",
+  "version": "1.0.1",
 
   "permissions": [
     "storage"
